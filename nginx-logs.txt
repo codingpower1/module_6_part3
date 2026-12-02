@@ -1,0 +1,72 @@
+[
+    {
+        "Id": "sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+        "RepoTags": [
+            "nginx:alpine"
+        ],
+        "RepoDigests": [
+            "nginx@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-23T20:09:43.124081192Z",
+        "Config": {
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.31.10",
+                "PKG_RELEASE=1",
+                "DYNPKG_RELEASE=1",
+                "NJS_VERSION=1.0.2",
+                "NJS_RELEASE=1",
+                "ACME_VERSION=0.4.2"
+            ],
+            "Entrypoint": [
+                "/docker-entrypoint.sh"
+            ],
+            "Cmd": [
+                "nginx",
+                "-g",
+                "daemon off;"
+            ],
+            "WorkingDir": "/",
+            "Labels": {
+                "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
+            },
+            "StopSignal": "SIGQUIT"
+        },
+        "Architecture": "arm64",
+        "Variant": "v8",
+        "Os": "linux",
+        "Size": 101840787,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:3d971ddbca237031066ab6609a11ae2e9e5b109da24d5c5d94d2e584dd94bd54",
+                "sha256:6efae3564b701c5e6185f2d37d00b74f697225ce863cf3dab53161f5bb7b3bef",
+                "sha256:a7d91fd0a898cea66166af6fe6bcc0353a9829e02e48b33408cf13a62dab3cfa",
+                "sha256:6ff47ab4edf090204bf481026642077f735d231c79874a241b7841799da1166e",
+                "sha256:a7f20180da8be7d0a6b5c3a6406bc5d704ee6b3509cf2ab965df52ce603faa81",
+                "sha256:3841b8a276c524c1c4fbf6338775adb436152e85ad58647c5b26ee6317066f94",
+                "sha256:cbde635a8e6164776c2863af10d78a703862c436af38d98d39a8e86ae82e15cf",
+                "sha256:e0b8900ba9c3a32e3b5875796742d41f64395dc6df19f2decbbdf4778e3e0c20"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-02T02:13:55.073951289Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae",
+            "size": 10349
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/library/nginx"
+                }
+            ]
+        }
+    }
+]

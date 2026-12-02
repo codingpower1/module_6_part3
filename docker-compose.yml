@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      - SECRET_KEY=supersecretkey
+      - MONGO_URI=mongodb://mongo:27017/bank_app
+    ports:
+      - "5000:5000"
+    networks:
+      - bank-network
+
+  transactions:
+    build: ./transactions
+    container_name: transactions
+    environment:
+      - PORT=3000
+    ports:
+      - "3000:3000"
+    networks:
+      - bank-network
+
+  studentportfolio:
+    build: ./studentportfolio
+    container_name: studentportfolio
+    ports:
+      - "8080:80"
+    networks:
+      - bank-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    ports:
+      - "9090:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - transactions
+      - studentportfolio
+    networks:
+      - bank-network
+
+networks:
+  bank-network:
+    driver: bridge
