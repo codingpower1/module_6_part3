@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
       - name: transactions
-        image: transactions:latest
-        imagePullPolicy: IfNotPresent
+        image: ghcr.io/codingpower1/module_6_part3-transactions:latest
+        imagePullPolicy: Always
         ports:
         - name: http
           containerPort: 3000

@@ -15,8 +15,8 @@ spec:
     spec:
       containers:
       - name: studentportfolio
-        image: studentportfolio:latest
-        imagePullPolicy: IfNotPresent
+        image: ghcr.io/codingpower1/module_6_part3-studentportfolio:latest
+        imagePullPolicy: Always
         ports:
         - name: http
           containerPort: 80
