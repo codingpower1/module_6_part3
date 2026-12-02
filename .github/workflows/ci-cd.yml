@@ -28,15 +28,15 @@ jobs:
 
       - name: Build and Push Backend
         run: |
-          docker buildx build --push -t ghcr.io/${{ github.repository }}-backend:latest ./backend
+          docker buildx build --platform linux/arm64 --push -t ghcr.io/${{ github.repository }}-backend:latest ./backend
 
       - name: Build and Push Transactions
         run: |
-          docker buildx build --push -t ghcr.io/${{ github.repository }}-transactions:latest ./transactions
+          docker buildx build --platform linux/arm64 --push -t ghcr.io/${{ github.repository }}-transactions:latest ./transactions
           
       - name: Build and Push Student Portfolio
         run: |
-          docker buildx build --push -t ghcr.io/${{ github.repository }}-studentportfolio:latest ./studentportfolio
+          docker buildx build --platform linux/arm64 --push -t ghcr.io/${{ github.repository }}-studentportfolio:latest ./studentportfolio
 
   update-gitops:
     needs: build-and-push
